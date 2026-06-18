@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Cenová ponuka — Integrácia e-fakturácie (SAP) — Miba Sinter Slovakia</title>
+<style>
+:root { --navy:#0f2e4d; --blue:#1f4e79; --line:#d0d7de; --bg:#f4f7fa; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color:#1a1a1a;
+  line-height:1.6; margin:0; background:#eceff3; }
+.wrap { max-width: 860px; margin: 0 auto; background:#fff; padding: 48px 56px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+h1 { font-size: 1.9rem; color:var(--navy); border-bottom:3px solid var(--navy); padding-bottom:10px; margin:0 0 8px; }
+h2 { font-size: 1.3rem; color:var(--navy); margin:32px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+h3 { font-size: 1.08rem; color:var(--blue); margin:20px 0 6px; }
+p { margin: 8px 0; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:.94rem; }
+th,td { border:1px solid #c5ccd3; padding:8px 11px; text-align:left; vertical-align:top; }
+th { background:var(--navy); color:#fff; font-weight:600; }
+tr:nth-child(even) td { background:var(--bg); }
+td[align="right"], th[align="right"] { text-align:right; }
+code { background:#eef1f4; padding:1px 5px; border-radius:3px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.86em; }
+pre { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:16px; overflow-x:auto; font-size:.8rem; line-height:1.4; }
+pre code { background:none; padding:0; }
+blockquote { border-left:4px solid var(--blue); margin:12px 0; padding:8px 18px; background:#f7f9fb; color:#34495e; border-radius:0 6px 6px 0; }
+hr { border:none; border-top:1px solid var(--line); margin:26px 0; }
+strong { color:var(--navy); }
+a { color:var(--blue); }
+ul { padding-left:22px; }
+
+/* Banner */
+.hero { background:linear-gradient(135deg,#0f2e4d,#1f4e79); color:#fff; border-radius:14px; padding:26px 28px; margin:18px 0 10px; }
+.hero h2 { color:#fff; border:none; margin:2px 0 4px; font-size:1.4rem; padding:0; }
+.hero .tag { display:inline-block; background:rgba(255,255,255,.18); letter-spacing:.08em; font-size:.7rem; font-weight:700; padding:3px 10px; border-radius:20px; }
+.hero .sub { color:#dbe7f3; margin:0 0 6px; font-size:.95rem; }
+.steps { display:flex; gap:12px; flex-wrap:wrap; margin:18px 0 6px; }
+.step { flex:1; min-width:140px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; gap:4px; }
+.step .num { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; background:#fff; color:var(--navy); border-radius:50%; font-weight:800; font-size:.85rem; }
+.step b { font-size:.96rem; }
+.step small { color:#cfe0ef; font-size:.78rem; line-height:1.35; }
+.pricerow { display:flex; gap:14px; flex-wrap:wrap; margin-top:14px; }
+.pricecard { flex:1; min-width:170px; background:#fff; color:#1a1a1a; border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:2px; }
+.pricecard.accent { background:#10416b; color:#fff; }
+.pricecard small { font-size:.74rem; color:#5a6b7b; }
+.pricecard.accent small { color:#bcd4e8; }
+.pricecard .big { font-size:1.5rem; font-weight:800; color:var(--navy); line-height:1.1; margin:2px 0; }
+.pricecard.accent .big { color:#fff; }
+.hero .note { color:#dbe7f3; font-size:.85rem; margin:14px 0 0; }
+.more .cta { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin-top:18px; }
+
+@media (max-width:640px){ .wrap{padding:24px 16px;} h1{font-size:1.5rem;} table{font-size:.82rem;} th,td{padding:6px 7px;}
+  .hero{padding:20px 18px;} .step{min-width:calc(50% - 8px);} }
+@media print { body{background:#fff;} .wrap{box-shadow:none; max-width:none; padding:0;} .hero{-webkit-print-color-adjust:exact; print-color-adjust:exact;} }
+</style>
+</head>
+<body><div class="wrap"><h1>Cenová ponuka — Integrácia e-fakturácie (SK 2027) so systémom SAP</h1>
+<section class="hero">
+  <div class="hero-head">
+    <span class="tag">V SKRATKE</span>
+    <h2>Ako to funguje — krok po kroku</h2>
+    <p class="sub">Integrácia povinnej e-faktúry (od 1. 1. 2027) so systémom SAP — bez drahého natívneho SAP modulu a bez zásahu do koncernovej SAP šablóny.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="num">1</span><b>Analýza</b><small>Verzia SAP a spôsob napojenia. ~1 týždeň → fixná cena.</small></div>
+    <div class="step"><span class="num">2</span><b>Vývoj konektora</b><small>SAP ↔ ePošťák (Peppol XML). Testy v sandboxe zdarma.</small></div>
+    <div class="step"><span class="num">3</span><b>Testy & akceptácia</b><small>Overenie reálnych faktúr a FS reportingu.</small></div>
+    <div class="step"><span class="num">4</span><b>Nasadenie</b><small>On-premise vo firme + podpora a monitoring.</small></div>
+  </div>
+  <div class="pricerow">
+    <div class="pricecard"><small>Jednorazovo (Variant B, obojsmerne)</small><span class="big">od 16 300 €</span><small>Variant A (len odosielanie) od 11 000 €</small></div>
+    <div class="pricecard"><small>Prevádzka</small><span class="big">od 120 € / mes.</span><small>+ ~0,10 € / doklad (poštár ePošťák)</small></div>
+    <div class="pricecard accent"><small>Úspora oproti SAP DRC modulu</small><span class="big">desiatky tisíc €</span><small>bez novej SAP licencie a bez zásahu do koncernu</small></div>
+  </div>
+  <p class="note">Termín dodania: <b>5–8 týždňov</b>. Odporúčaný štart implementácie: <b>3. kvartál 2026</b>.</p>
+</section>
+
+<p><strong>Dodávateľ:</strong> Štefan Janoťák / IT-DK (it-dk.sk) — info@it-dk.sk
+<strong>Odberateľ:</strong> Miba Sinter Slovakia s.r.o.
+Nábrežie Oravy 2222, 026 01 Dolný Kubín · IČO: 00694321 · DIČ: 2020424318 · IČ DPH: SK2020424318
+<strong>Dátum:</strong> 18. 06. 2026
+<strong>Platnosť ponuky:</strong> 30 dní</p>
+<hr />
+<h2>1. Východisková situácia</h2>
+<p>Od <strong>1. 1. 2027</strong> (zákon č. 385/2025 Z. z., novela zákona o DPH) bude pre tuzemských platiteľov DPH povinná <strong>štruktúrovaná elektronická faktúra</strong> vo formáte <strong>EN 16931 / Peppol BIS 3.0</strong>, doručovaná cez sieť <strong>OpenPeppol</strong> prostredníctvom certifikovaného „digitálneho poštára" (Access Point). Údaje na <strong>Finančnú správu (IS EFA)</strong> odosiela <strong>automaticky poštár</strong>, nie účtovný softvér firmy.</p>
+<ul>
+<li>Lehoty: dodávateľ pri vystavení / max. 15 dní, odberateľ do 5 dní.</li>
+<li>Pokuty za nesplnenie až do <strong>10 000 €</strong>.</li>
+</ul>
+<p><strong>Problém:</strong> Natívny modul SAP pre túto agendu (SAP Document and Reporting Compliance – DRC) je licenčne aj implementačne <strong>veľmi nákladný</strong> (licencie + konzultačná implementácia, rádovo desiatky tisíc €) a viaže firmu na drahý SAP ekosystém. V koncernovom prostredí navyše znamená zásah do centrálnej SAP šablóny, koordináciu s centrálou a dlhý rollout — pre splnenie čisto <strong>slovenskej</strong> zákonnej povinnosti neúmerne ťažký proces.</p>
+<p><strong>Naše riešenie:</strong> Ľahký integračný <strong>konektor (middleware)</strong> medzi SAP a certifikovaným poštárom <strong>ePošťák</strong>, ktorý zabezpečí celý zákonný tok bez nákupu SAP DRC modulu a <strong>bez zásahu do koncernovej SAP šablóny</strong>.</p>
+<hr />
+<h2>2. Navrhovaná architektúra</h2>
+<pre><code>                ┌──────────────┐     UBL/Peppol BIS 3.0      ┌──────────────┐
+   SAP  ───────▶│   KONEKTOR   │──────── REST API ──────────▶│   ePošťák    │──▶ Peppol sieť
+ (faktúry)      │ (middleware) │◀───── stav / potvrdenie ────│ (cert. AP)   │──▶ FS / IS EFA
+                └──────────────┘                             └──────────────┘
+        ▲   stav doručenia / chyby zapísané späť do SAP / reportu
+</code></pre>
+<p><strong>Tok odoslanej faktúry (outbound):</strong>
+1. SAP vystaví faktúru → konektor prevezme dáta (IDoc INVOIC02 / OData / RFC-BAPI / riadený export — podľa verzie SAP).
+2. Konektor transformuje na <strong>UBL XML EN 16931 / Peppol BIS 3.0</strong>, validuje schému.
+3. Odošle cez <strong>ePošťák REST API</strong> (OAuth2/JWT) → doručenie cez Peppol + <strong>automatický FS reporting</strong>.
+4. Stav doručenia / odmietnutia zapíše späť (status do SAP alebo prehľadový dashboard + notifikácia).</p>
+<p><strong>Tok prijatej faktúry (inbound, voliteľné):</strong>
+- ePošťák prijme Peppol faktúru → konektor stiahne, zvaliduje a založí do SAP (IDoc inbound / BAPI), odošle 5-dňové potvrdenie.</p>
+<h3>Prečo ePošťák ako poštár</h3>
+<ul>
+<li>Jediný certifikovaný SK poštár s verejným <strong>integrátorským API cenníkom</strong>: <strong>klientska firma neplatí fix</strong> poplatok, účtuje sa za dokument.</li>
+<li>REST API, UBL XML, Peppol BIS 3.0, AS4, <strong>sandbox zdarma</strong>, ostré účtovanie až od 1. 6. 2027 → <strong>celý vývoj a testovanie prebehne bez nákladov na poštára</strong>.</li>
+</ul>
+<hr />
+<h2>3. Rozsah dodávky</h2>
+<h3>Variant A — Odosielanie faktúr (outbound)  <em>(odporúčaný štart)</em></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Položka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Analýza a špecifikácia (verzia SAP, spôsob napojenia, dátový mapping)</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Konektor: prevzatie dát zo SAP + transformácia na UBL EN 16931 / Peppol BIS 3.0</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Validácia faktúry (schéma + biznis pravidlá) pred odoslaním</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Integrácia na ePošťák REST API (odoslanie + FS reporting)</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>Spätný zápis stavu (doručené / chyba) + prehľad a notifikácie pri zlyhaní</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Testovanie v sandboxe, nasadenie do produkcie, dokumentácia, zaškolenie</td>
+</tr>
+</tbody>
+</table>
+<h3>Variant B — Obojsmerne (outbound + príjem faktúr)  <em>(odporúčaný pre Miba)</em></h3>
+<ul>
+<li>Všetko z Variantu A <strong>+</strong> príjem Peppol faktúr a ich automatické založenie do SAP + 5-dňové potvrdenie odberateľa.</li>
+<li>Pre výrobný závod tejto veľkosti (Miba Sinter Slovakia, tržby ~106 mil. €, prášková metalurgia — sintrované komponenty pre motory, prevodovky a tlmiče) je obojsmerný tok prirodzený — vysoký objem prijatých dodávateľských faktúr aj odoslaných faktúr odberateľom.</li>
+</ul>
+<blockquote>
+<p><strong>Poznámka k SAP napojeniu:</strong> Závody automotive dodávateľov tejto veľkosti v koncernovom SAP spravidla už používajú <strong>EDI / IDoc INVOIC</strong> voči zákazníkom. Ak je to aj prípad Miba, konektor vie <strong>opätovne využiť existujúci IDoc výstup</strong> zo SAP → minimálny zásah do koncernovej šablóny a nižšia cena vývoja. Overíme pri analýze.</p>
+</blockquote>
+<hr />
+<h2>4. Cenová kalkulácia</h2>
+<blockquote>
+<p>Ceny sú orientačné pre štandardný rozsah; finálna cena sa potvrdí po analýze (A1) podľa verzie SAP (ECC vs. S/4HANA) a zvoleného spôsobu napojenia.</p>
+</blockquote>
+<h3>Jednorazová implementácia</h3>
+<table>
+<thead>
+<tr>
+<th>Položka</th>
+<th style="text-align: right;">Variant A</th>
+<th style="text-align: right;">Variant B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analýza a špecifikácia</td>
+<td style="text-align: right;">1 200 €</td>
+<td style="text-align: right;">1 200 €</td>
+</tr>
+<tr>
+<td>Vývoj konektora (transformácia + integrácia)</td>
+<td style="text-align: right;">6 500 €</td>
+<td style="text-align: right;">10 500 €</td>
+</tr>
+<tr>
+<td>Validácia, spätný zápis stavu, monitoring</td>
+<td style="text-align: right;">1 800 €</td>
+<td style="text-align: right;">2 600 €</td>
+</tr>
+<tr>
+<td>Testovanie, nasadenie, dokumentácia, zaškolenie</td>
+<td style="text-align: right;">1 500 €</td>
+<td style="text-align: right;">2 000 €</td>
+</tr>
+<tr>
+<td><strong>Spolu jednorazovo (bez DPH)</strong></td>
+<td style="text-align: right;"><strong>11 000 €</strong></td>
+<td style="text-align: right;"><strong>16 300 €</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Prevádzka (mesačne)</h3>
+<table>
+<thead>
+<tr>
+<th>Položka</th>
+<th style="text-align: right;">Cena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Podpora, monitoring, legislatívne aktualizácie (SLA)</td>
+<td style="text-align: right;">od <strong>120 €/mes.</strong></td>
+</tr>
+<tr>
+<td>Poplatok poštárovi ePošťák (preúčtovanie 1:1)</td>
+<td style="text-align: right;">~0,06–0,10 € / dokument <em>(podľa objemu, účtuje ePošťák od 1. 6. 2027)</em></td>
+</tr>
+</tbody>
+</table>
+<h3>Porovnanie s natívnym SAP modulom (SAP DRC)</h3>
+<p>SAP ponúka na túto agendu vlastný modul <strong>SAP Document and Reporting Compliance (DRC)</strong> — predtým eDocument / SAP DRC. Je to plnohodnotné riešenie, ale pre závod veľkosti Miba znamená:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>SAP DRC (natívny modul)</th>
+<th>Náš konektor + ePošťák</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Licencia</td>
+<td>Samostatná licencia SAP DRC + Peppol Exchange (ročný poplatok)</td>
+<td>Žiadna licencia modulu</td>
+</tr>
+<tr>
+<td>Implementácia</td>
+<td>SAP konzultanti + koordinácia s centrálou, rádovo <strong>desiatky tisíc €</strong></td>
+<td>16 300 € jednorazovo (Variant B)</td>
+</tr>
+<tr>
+<td>Zásah do koncernu</td>
+<td>Úprava centrálnej SAP šablóny, dlhý rollout</td>
+<td>Lokálny, bez zásahu do koncernovej šablóny</td>
+</tr>
+<tr>
+<td>Poštár / Access Point</td>
+<td>SAP Business Network / partner — vyššie poplatky</td>
+<td>ePošťák — od 0,06–0,10 €/dokument, klient bez fixu</td>
+</tr>
+<tr>
+<td>Viazanosť</td>
+<td>Viazané na SAP licenčný a upgrade cyklus</td>
+<td>Nezávislé, ľahko udržiavateľné</td>
+</tr>
+<tr>
+<td>Údržba</td>
+<td>SAP ročné maintenance (% z licencie)</td>
+<td>od 120 €/mes. SLA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Záver:</strong> SAP DRC je technicky korektná cesta, ale <strong>predražená</strong> pre potreby Miba — rovnaký zákonný výsledok (Peppol BIS 3.0 + automatický FS reporting) dosiahneme cez ľahký konektor napojený na existujúce dáta/IDoc zo SAP a certifikovaného poštára ePošťák, za zlomok nákladov, bez novej SAP licencie a bez zásahu do koncernovej SAP šablóny.</p>
+<hr />
+<h2>5. Nasadenie a prevádzka</h2>
+<p>Konektor sa nasadzuje <strong>on-premise — priamo v infraštruktúre Miba</strong>, ako Docker kontajner / VM vedľa systému SAP.</p>
+<ul>
+<li><strong>Citlivé dáta neopúšťajú sieť Miba.</strong> Smerom von ide len hotová Peppol XML faktúra cez šifrované HTTPS spojenie na API poštára ePošťák. Žiadne fakturačné ani finančné dáta sa neukladajú u dodávateľa ani na externom cloude.</li>
+<li><strong>Napojenie na SAP v rámci internej siete (LAN)</strong> — bez vystavovania SAP do internetu.</li>
+<li><strong>Požiadavky na prostredie (poskytne Miba):</strong> 1 VM / kontajner — cca 2 vCPU, 4 GB RAM, ~20 GB disk, Linux + Docker; odchádzajúce HTTPS (443) na ePošťák; sieťový prístup ku SAP.</li>
+<li><strong>Alternatíva:</strong> ak Miba prevádzkuje <strong>S/4HANA na RISE (cloud)</strong> alebo centrálny koncernový SAP, konektor nasadíme do toho istého cloud tenantu (Azure/AWS) alebo do lokálnej DMZ závodu — logika ostáva rovnaká.</li>
+</ul>
+<blockquote>
+<p>Presné umiestnenie sa potvrdí v analýze (A1) podľa toho, kde a ako beží SAP (lokálny on-prem ECC vs. centrálny S/4HANA RISE).</p>
+</blockquote>
+<hr />
+<h2>6. Bezpečnosť</h2>
+<ul>
+<li><strong>Dáta zostávajú u Miba</strong> — konektor beží v ich sieti, dodávateľ nemá prístup k produkčným dátam.</li>
+<li><strong>Šifrovaná komunikácia</strong> — TLS/HTTPS pri spojení na ePošťák; voči SAP interné zabezpečené protokoly.</li>
+<li><strong>Autentifikácia API</strong> — OAuth2 / JWT voči ePošťáku; prístupové tajomstvá uložené bezpečne (env / secrets vault), nikdy v kóde ani v repozitári.</li>
+<li><strong>Najmenšie potrebné oprávnenia</strong> — servisné konto do SAP len na čítanie/zápis faktúr, nič nad rámec.</li>
+<li><strong>Auditná stopa</strong> — log každej odoslanej/prijatej faktúry a jej stavu (kedy, čo, výsledok) pre dohľadateľnosť a kontrolu FS.</li>
+<li><strong>Validácia pred odoslaním</strong> — schéma EN 16931 + biznis pravidlá, aby sa von nedostala chybná faktúra.</li>
+<li><strong>GDPR / zhoda</strong> — minimalizácia dát, žiadne zbytočné kopírovanie; spracovanie ostáva v rámci Miba. FS reporting zabezpečuje certifikovaný poštár (ePošťák).</li>
+<li><strong>Zálohovanie a obnova</strong> — konfigurácia a fronta dokladov zálohované, pri výpadku poštára automatické opakovanie odoslania (retry).</li>
+</ul>
+<hr />
+<h2>7. Harmonogram</h2>
+<table>
+<thead>
+<tr>
+<th>Fáza</th>
+<th>Trvanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analýza a špecifikácia</td>
+<td>1 týždeň</td>
+</tr>
+<tr>
+<td>Vývoj a interné testy (sandbox ePošťák)</td>
+<td>3–5 týždňov (podľa variantu)</td>
+</tr>
+<tr>
+<td>Akceptačné testy + nasadenie</td>
+<td>1–2 týždne</td>
+</tr>
+<tr>
+<td><strong>Celkovo</strong></td>
+<td><strong>5–8 týždňov</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Vzhľadom na účinnosť od 1. 1. 2027 odporúčame štart implementácie najneskôr v <strong>3. kvartáli 2026</strong> (rezerva na testovanie naprieč reálnymi odberateľmi a prípadnú koordináciu s koncernom).</p>
+<hr />
+<h2>8. Predpoklady a poznámky</h2>
+<ul>
+<li>Odporúčaný rozsah: <strong>Variant B (obojsmerne)</strong>. Predpokladaný objem <strong>do 1 000 dokladov/mes.</strong> → poplatok poštárovi ~0,10 €/dokument. Pri vyššom reálnom objeme klesá jednotková cena (0,08 € nad 1 000, 0,06 € nad 2 000).</li>
+<li>Cena vychádza z napojenia na jednu inštanciu SAP a štandardný typ faktúry (tuzemské B2B). Cezhraničné / vnútrokoncernové / špecifické doklady po dohode.</li>
+<li>Odberateľ zabezpečí prístup k SAP (testovacie prostredie + údaje pre napojenie) a registráciu u poštára ePošťák.</li>
+<li>Konečné potvrdenie: <strong>FS reporting (IS EFA) je súčasťou API toku ePošťák</strong> — overíme písomne pri analýze.</li>
+<li>Ceny sú bez DPH.</li>
+</ul>
+<hr />
+<h2>9. Ďalší krok</h2>
+<p>Po odsúhlasení rozsahu spustíme <strong>analýzu (A1)</strong>, ktorej výstupom je presná technická špecifikácia a fixná cena implementácie.</p>
+<p><em>Kontakt: Štefan Janoťák — info@it-dk.sk</em></p>
+<hr>
+<section class="more">
+  <h2>Podrobnejšie k riešeniu</h2>
+
+  <h3>Čo konektor reálne robí</h3>
+  <p>Konektor je malá serverová služba, ktorá beží priamo vo vašej infraštruktúre vedľa SAP. Keď SAP vystaví faktúru, konektor automaticky prevezme jej dáta, prevedie ich do štruktúrovaného formátu <b>Peppol BIS 3.0 / EN 16931</b>, zvaliduje ich a odošle cez API certifikovaného poštára <b>ePošťák</b>. Ten zabezpečí doručenie odberateľovi cez sieť Peppol a zároveň <b>automaticky reportuje údaje na Finančnú správu (IS EFA)</b> — to zo zákona nemôže robiť softvér firmy sám. Stav každej faktúry (doručené / chyba) sa vráti späť, aby ste mali úplný prehľad.</p>
+
+  <h3>Prečo nie natívny SAP modul (DRC)</h3>
+  <p>SAP má vlastný modul <i>Document and Reporting Compliance</i>, ktorý to vie tiež — ale za cenu samostatnej licencie, drahej konzultačnej implementácie a trvalej viazanosti na SAP licenčný cyklus. V koncernovom prostredí Miba to navyše znamená zásah do <b>centrálnej SAP šablóny</b> a koordináciu s rakúskou centrálou — pre splnenie čisto slovenskej zákonnej povinnosti zbytočne ťažký a pomalý proces. Náš konektor využije <b>existujúce dáta / IDoc výstup</b>, ktorý už SAP generuje, a doplní len chýbajúci krok smerom k poštárovi — lokálne, bez zásahu do koncernu.</p>
+
+  <h3>Prečo ePošťák ako poštár</h3>
+  <p>ePošťák je jediný certifikovaný slovenský Access Point s verejným integrátorským cenníkom: <b>firma neplatí žiadny fixný poplatok</b>, len nízku sumu za doklad (~0,06–0,10 €). Sandbox je zdarma a ostré účtovanie začína až <b>1. 6. 2027</b> — takže celý vývoj, testovanie aj prvých päť mesiacov ostrej prevádzky (jan–máj 2027) prebehne <b>bez poplatkov poštárovi</b>.</p>
+
+  <h3>Bezpečnosť a vaše dáta</h3>
+  <p>Riešenie beží <b>on-premise vo vašej sieti</b> — citlivé fakturačné a finančné dáta neopúšťajú firmu. Von ide len hotová Peppol XML faktúra cez šifrované HTTPS spojenie. Komunikácia je zabezpečená (TLS, OAuth2/JWT), prístupy sú obmedzené na nevyhnutné minimum a každý doklad má auditnú stopu.</p>
+
+  <h3>Čo získate</h3>
+  <ul>
+    <li>Plnú zhodu so zákonom o e-fakturácii od 1. 1. 2027 (žiadne pokuty do 10 000 €).</li>
+    <li>Automatický FS reporting bez ručnej práce účtovníčok.</li>
+    <li>Nezávislosť od drahého SAP modulu a jeho upgrade cyklu — bez zásahu do koncernovej šablóny.</li>
+    <li>Riešenie pod kontrolou — dáta ostávajú u vás, s podporou a monitoringom.</li>
+  </ul>
+
+  <p class="cta">Ďalší krok: po odsúhlasení spustíme <b>analýzu</b>, ktorej výstupom je presná technická špecifikácia a <b>fixná cena</b> implementácie. Kontakt: <a href="mailto:info@it-dk.sk">info@it-dk.sk</a>.</p>
+</section>
+</div></body>
+</html>
